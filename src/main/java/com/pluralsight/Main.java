@@ -19,43 +19,26 @@ public class Main {
 
 
         for(Asset a : assets){
-            if( a instanceof Vehicle){
-                Vehicle v = (Vehicle) a;
-                System.out.println("----------------");
-                System.out.println("Date Acquired: " + a.dateAcquired);
-                System.out.println("Description: " + a.description);
-                System.out.printf("Original Cost: $%.2f \n", a.originalCost);
-                System.out.printf("Current Value: $%.2f \n", a.getValue());
-                System.out.printf("Make/Model : %s \n", ((Vehicle) a).makeModel);
-                System.out.printf("Year: %s \n", ((Vehicle) a).year);
-                System.out.printf("Odometer: %s \n", ((Vehicle) a).odometer);
 
+            System.out.println("----------------");
+            System.out.println("Date Acquired: " + a.getDateAcquired());
+            System.out.println("Description: " + a.getDescription());
+            System.out.printf("Original Cost: $%.2f \n", a.getOriginalCost());
+            System.out.printf("Current Value: $%.2f \n", a.getValue());
 
+            if( a instanceof Vehicle v){
+                System.out.printf("Make/Model : %s \n", v.getMakeModel());
+                System.out.printf("Year: %s \n", v.getYear());
+                System.out.printf("Odometer: %s \n", v.getOdometer());
+            }
+            else if( a instanceof  House h){
+                System.out.printf("Address : %s \n",h.getAddress());
+                System.out.printf("Condition : %s \n", h.getCondition());
+                System.out.printf("Square-foot: %s \n", h.getSquareFoot());
+                System.out.printf("Lot size: %s \n", h.getLotSize());
 
             }
-            else if( a instanceof  House){
-                House h = (House) a;
-                System.out.println("----------------");
-                System.out.println("Date Acquired: " + a.dateAcquired);
-                System.out.println("Description: " + a.description);
-                System.out.printf("Original Cost: $%.2f \n", a.originalCost);
-                System.out.printf("Current Value: $%.2f \n", a.getValue());
-                System.out.printf("Address : %s \n", ((House) a).address);
-                System.out.printf("Condition : %s \n", ((House) a).condition);
-                System.out.printf("Square-foot: %s \n", ((House) a).squareFoot);
-                System.out.printf("Lot size: \n", ((House) a).lotSize);
 
-            }
-            else if (a instanceof Cash){
-                Cash c = (Cash) a;
-                System.out.println("----------------");
-                System.out.println("Date Acquired: " + a.dateAcquired);
-                System.out.println("Description: " + a.description);
-                System.out.printf("Original Cost: $%.2f \n", a.originalCost);
-                System.out.printf("Current Value: $%.2f \n", a.getValue());
-
-
-            }
 
 
         }

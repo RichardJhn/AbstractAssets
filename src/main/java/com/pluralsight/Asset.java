@@ -1,9 +1,9 @@
 package com.pluralsight;
 
 public abstract class Asset {
-    protected String dateAcquired;
-    protected String description;
-    protected double originalCost;
+    private String dateAcquired;
+    private String description;
+    private double originalCost;
 
     public String getDateAcquired() {
         return dateAcquired;

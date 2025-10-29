@@ -1,13 +1,11 @@
 package com.pluralsight;
 
-import java.util.ArrayList;
-import java.util.List;
 
 public class House extends Asset{
-    String address;
-    int condition;
-    int squareFoot;
-    int lotSize;
+    private String address;
+    private int condition;
+    private int squareFoot;
+    private int lotSize;
 
     public String getAddress() {
         return address;
@@ -52,8 +50,8 @@ public class House extends Asset{
     @Override
     public String toString() {
         return "House{" +
-                "originalCost=" + originalCost +
-                ", dateAcquired='" + dateAcquired + '\'' +
+                "originalCost=" + super.getOriginalCost() +
+                ", dateAcquired='" + super.getDateAcquired() + '\'' +
                 ", lotSize=" + lotSize +
                 ", squareFoot=" + squareFoot +
                 ", condition=" + condition +

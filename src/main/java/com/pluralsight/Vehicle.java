@@ -2,9 +2,9 @@ package com.pluralsight;
 import java.util.*;
 
 public class Vehicle extends  Asset{
-    String makeModel;
-    int year;
-    int odometer;
+    private String makeModel;
+    private int year;
+    private int odometer;
 
     public int getOdometer() {
         return odometer;
@@ -40,8 +40,8 @@ public class Vehicle extends  Asset{
     @Override
     public String toString() {
         return "Vehicle{" +
-                "originalCost=" + originalCost +
-                ", dateAcquired='" + dateAcquired + '\'' +
+                "originalCost=" + getOriginalCost() +
+                ", dateAcquired='" + getDateAcquired() + '\'' +
                 ", odometer=" + odometer +
                 ", year=" + year +
                 ", makeModel='" + makeModel + '\'' +
@@ -52,13 +52,13 @@ public class Vehicle extends  Asset{
         int age = currentYear - year;
         double value;
         if (age <=3){
-            return this.originalCost * Math.pow(.97,age);
+            return this.getOriginalCost() * Math.pow(.97,age);
         }
         else if (age >3 && age <= 6){
-            return this.originalCost * Math.pow(.94,age);
+            return this.getOriginalCost() * Math.pow(.94,age);
         }
         else if (age > 6 && age <=10){
-            return this.originalCost * Math.pow(.91,age);
+            return this.getOriginalCost() * Math.pow(.91,age);
         }
         else if (age > 10) {
             return 1000.00;
@@ -67,6 +67,6 @@ public class Vehicle extends  Asset{
             System.out.println("error");
         }
 
-        return originalCost;
+        return getOriginalCost();
     }
 }
